@@ -1,4 +1,4 @@
-﻿/* ---------------- DATA ---------------- */
+/* ---------------- DATA ---------------- */
 const SERVICES = [
   {icon:'home', title:'Residential Cleaning', cat:'residential', desc:'Regular cleaning tailored to your home, room by room.', benefits:['Kitchens & baths','Dusting & vacuuming','Trusted staff']},
   {icon:'building', title:'Apartment Cleaning', cat:'residential', desc:'Efficient, thorough cleaning suited to apartment living.', benefits:['Condo-friendly','Flexible timing','Detail-checked']},
@@ -41,6 +41,7 @@ SERVICES.slice(0,6).forEach(s=>{
       <a href="#" class="service-link" data-nav="services">Learn More <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#158049" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>`);
 });
+initReveal();
 
 /* Full services page */
 const fullGrid = document.getElementById('fullServiceGrid');
@@ -60,6 +61,7 @@ function renderFullServices(filter){
   });
 }
 renderFullServices('all');
+initReveal();
 document.querySelectorAll('.service-tab').forEach(tab=>{
   tab.addEventListener('click', ()=>{
     document.querySelectorAll('.service-tab').forEach(t=>t.classList.remove('active'));
@@ -83,6 +85,7 @@ FAQS.forEach((f,i)=>{
       <div class="faq-a"><p>${f.a}</p></div>
     </div>`);
 });
+initReveal();
 document.querySelectorAll('.faq-item').forEach(item=>{
   const q = item.querySelector('.faq-q');
   const a = item.querySelector('.faq-a');
@@ -146,14 +149,21 @@ backTop.addEventListener('click', ()=> window.scrollTo({top:0, behavior:'smooth'
 /* ---------------- Reveal on scroll ---------------- */
 function initReveal(){
   const els = document.querySelectorAll('.reveal:not(.in)');
+  if(!els.length) return;
   const io = new IntersectionObserver((entries)=>{
     entries.forEach(e=>{
       if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
     });
-  }, {threshold:0.15});
+  }, {threshold:0, rootMargin:'0px 0px -20px 0px'});
   els.forEach(el=>io.observe(el));
 }
 initReveal();
+
+/* Fallback: force all reveals visible after 800ms in case observer doesn't fire */
+function forceRevealFallback(){
+  document.querySelectorAll('.reveal:not(.in)').forEach(el=>el.classList.add('in'));
+}
+setTimeout(forceRevealFallback, 800);
 
 /* ---------------- Animated counters ---------------- */
 const counterIO = new IntersectionObserver((entries)=>{
@@ -218,3 +228,8 @@ if(!isTouch){
   }
   loop();
 }
+
+/* ---------------- INIT: show home page on load ---------------- */
+showPage('home');
+/* Re-run reveal fallback after page init */
+setTimeout(forceRevealFallback, 300);
