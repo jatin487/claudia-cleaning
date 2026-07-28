@@ -1,3 +1,6 @@
+/* JS is running — enable reveal animations */
+document.body.classList.add('has-js');
+
 /* ---------------- DATA ---------------- */
 const SERVICES = [
   {icon:'home', title:'Residential Cleaning', cat:'residential', desc:'Regular cleaning tailored to your home, room by room.', benefits:['Kitchens & baths','Dusting & vacuuming','Trusted staff']},
